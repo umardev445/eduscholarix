@@ -1,0 +1,10 @@
+# EduScholarix
+
+Independent educational resource: international scholarship guides (Italy DSU, Chinese Government CSC, FLEX, Erasmus+) and free student calculators (attendance, grade, final grade, weighted average, GPA) in English and Spanish. Scholarship deadlines change yearly; guides link to official sources.
+
+## Key pages
+- Scholarships: https://eduscholarix.com/scholarships/
+- Student tools: https://eduscholarix.com/tools/
+- Becas (ES): https://eduscholarix.com/es/becas/
+- Calculadoras (ES): https://eduscholarix.com/es/calculadoras/
+- Editorial policy: https://eduscholarix.com/editorial-policy/
