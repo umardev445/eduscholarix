@@ -57,14 +57,10 @@ if(sInput){const list=document.querySelector('[data-search-list]');const q=new U
   list.innerHTML=hits.length?hits.map(i=>`<div class="card"><span class="tag">${i.c}</span><h3><a href="${document.documentElement.lang==='es'?'../../':'../'}${i.u}">${i.t}</a></h3><p>${i.d}</p></div>`).join(''):'<p>'+(document.documentElement.lang==='es'?'Sin resultados. Prueba con otra palabra.':'No results. Try another word.')+'</p>'}
  sInput.addEventListener('input',render);render();}
 
-// Cookie consent (analytics only; no ads on this site)
+// Cookie settings in footer (no popup; analytics on unless visitor opts out)
 (function(){var KEY='eduscholarix-consent';var es=document.documentElement.lang==='es';
- function set(v){try{localStorage.setItem(KEY,v)}catch(e){}if(window.gtag)gtag('consent','update',{analytics_storage:v==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});}
- document.querySelectorAll('[data-consent-reset]').forEach(function(b){b.addEventListener('click',function(){try{localStorage.removeItem(KEY)}catch(e){}location.reload();});});
- var choice=null;try{choice=localStorage.getItem(KEY)}catch(e){}
- if(choice)return;
- var bar=document.createElement('div');bar.className='consentbar';bar.setAttribute('role','dialog');bar.setAttribute('aria-label',es?'Consentimiento de cookies':'Cookie consent');
- bar.innerHTML='<p>'+(es?'Usamos Google Analytics para saber qué páginas ayudan a los estudiantes. Solo se activa si aceptas. <a href="/es/privacidad/">Privacidad</a>':'We use Google Analytics to learn which pages help students. It only runs if you accept. <a href="/privacy/">Privacy</a>')+'</p><div class="consentbtns"><button type="button" class="btn" data-c="accepted">'+(es?'Aceptar':'Accept')+'</button><button type="button" class="btn ghost" data-c="declined">'+(es?'Rechazar':'Decline')+'</button></div>';
- document.body.appendChild(bar);
- bar.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.c);bar.remove();});});
+ function choice(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+ function label(){var off=choice()==='declined';document.querySelectorAll('[data-cookie-toggle]').forEach(function(a){a.textContent=(es?'Cookies: ':'Cookie settings: ')+(off?(es?'desactivadas':'off'):(es?'activadas':'on'));});}
+ document.querySelectorAll('[data-cookie-toggle]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var v=choice()==='declined'?'accepted':'declined';try{localStorage.setItem(KEY,v)}catch(err){}if(window.gtag)gtag('consent','update',{analytics_storage:v==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});label();});});
+ label();
 })();
