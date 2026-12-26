@@ -175,3 +175,12 @@ footer .wrap>*{min-width:0}
 @media(max-width:1050px){.topbar .wrap{gap:10px}.pillnav a{padding:9px 8px}.cta-btn{display:none}}
 @media(max-width:900px){.heroimg{display:none}.hero .wrap{padding-block:40px}.hero p.lead,.searchpill{max-width:none}.article-wrap{gap:20px;padding-top:20px}.article-wrap:has(.calc) .toc{display:none}.toc{padding:12px 18px}.pagehero{padding:24px 0}.topbar .lang{margin-left:auto}.burger{order:2}.logo{font-size:1.18rem}}
 @media(max-width:560px){.wrap{padding-inline:16px}.hero .wrap{padding-block:32px}.searchpill{flex-direction:row}.searchpill input{width:0;padding:10px 6px}.searchpill button{padding:10px 14px}.quick a{padding:7px 10px;font-size:.87rem}.calc,.card{padding:16px}.calc .result{padding:14px}.tabs button{padding:9px 12px}.tabs{gap:5px}.hero p.lead{font-size:1rem}.catalog{padding-block:28px}.band{padding:28px 16px}.topbar .wrap{gap:8px}.logo{font-size:1.05rem;gap:6px}.logo img{width:30px;height:30px}.burger{width:44px;height:44px;padding:0}.lang{font-size:.82rem}.article-wrap{padding-inline:14px}.calc .actions .btn{font-size:.9rem;padding:10px 12px}.grid3{gap:14px}.keyfacts{padding:12px}.keyfacts table{table-layout:fixed}}
+
+/* Audit fixes 2026-12-26 */
+.lang a{display:inline-block;padding:10px 6px}
+article p a,article li a{text-decoration:underline;text-underline-offset:2px}
+.consentbar{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:640px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.consentbar p{margin:0;flex:1 1 280px;font-size:.95rem;color:var(--ink)}
+.consentbar a{text-decoration:underline}
+.consentbtns{display:flex;gap:10px}
+.hubextra{padding:8px 0 40px}

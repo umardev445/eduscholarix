@@ -20,6 +20,11 @@ document.querySelectorAll('form.calc').forEach(form=>{
     else if(r>=1){extra=es?'Con una meta del 100% no puedes faltar a ninguna clase más.':'With a 100% target you cannot miss any more classes.'}
     else if(pct+1e-10>=r*100){const miss=Math.max(0,Math.floor(A/r-Tt+1e-9));extra=es?`Puedes faltar a <b>${miss}</b> clase(s) más y seguir en o sobre tu meta.`:`You can miss <b>${miss}</b> more class(es) and stay at or above your target.`}
     else{const need=Math.max(0,Math.ceil((r*Tt-A)/(1-r)-1e-9));extra=es?`Necesitas asistir a las próximas <b>${need}</b> clase(s) seguidas para llegar a tu meta.`:`You need to attend the next <b>${need}</b> class(es) in a row to reach your target.`}
+    const remEl=form.querySelector('[name="remaining"]');const rem=remEl&&remEl.value.trim()!==''?num(remEl.value):NaN;
+    if(isFinite(rem)){if(!Number.isInteger(rem)||rem<0)throw Error(es?"Las clases restantes deben ser un número entero de 0 en adelante.":"Classes remaining must be a whole number, 0 or more.");
+     const termTotal=Tt+rem;const must=Math.max(0,Math.ceil(r*termTotal-A-1e-9));
+     if(must>rem)extra+='<br>'+(es?`Plan del periodo: quedan <b>${rem}</b> clase(s) y ni asistiendo a todas llegarías a tu meta (máximo posible: <b>${fmt((A+rem)/termTotal*100)}%</b>). Habla con tu institución sobre opciones.`:`Term plan: <b>${rem}</b> class(es) remain and even attending all of them would not reach your target (best possible: <b>${fmt((A+rem)/termTotal*100)}%</b>). Ask your institution about options.`);
+     else extra+='<br>'+(es?`Plan del periodo: de las <b>${rem}</b> clase(s) que quedan, asiste al menos a <b>${must}</b>; puedes faltar a <b>${rem-must}</b> y terminar en o sobre tu meta.`:`Term plan: of the <b>${rem}</b> class(es) remaining, attend at least <b>${must}</b>; you can miss <b>${rem-must}</b> and still finish at or above your target.`);}
     html=(es?'Tu asistencia es ':'Your attendance is ')+`<b>${fmt(pct)}%</b><br>`+extra;}
    else if(kind==='grade'){const e=val('earned'),p=val('possible');if(!(p>0&&e>=0&&e<=p))throw 0;
     const pct=e/p*100;const scale=form.querySelector('[name="scale"]')?.value||"100";const letter=pct>=90?'A':pct>=80?'B':pct>=70?'C':pct>=60?'D':'F';html=(es?'Tu nota es ':'Your grade is ')+`<b>${fmt(pct)}%</b> ${scale==='letter'?'('+letter+')':scale==='100'?'':'('+fmt(pct*Number(scale)/100)+' / '+scale+')'}<br>`+(es?`Obtuviste ${fmt(e)} de ${fmt(p)} puntos; perdiste ${fmt(Math.max(0,p-e))} punto(s).`:`You earned ${fmt(e)} of ${fmt(p)} points; you lost ${fmt(Math.max(0,p-e))} point(s).`);}
@@ -47,7 +52,19 @@ const sInput=document.querySelector('[data-search-input]');
 if(sInput){const list=document.querySelector('[data-search-list]');const q=new URLSearchParams(location.search).get('q')||'';sInput.value=q;
  function render(){const clean=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
  const words=clean(sInput.value).split(' ').filter(w=>!['de','the','in','para','en','a'].includes(w));const spanish=document.documentElement.lang==='es';
- const hits=window.SEARCH_INDEX.filter(i=>words.every(w=>clean(i.t+' '+i.d+' '+i.u).includes(w))).sort((a,b)=>rank(b)-rank(a));
+ const hits=window.SEARCH_INDEX.filter(i=>(spanish?i.u.startsWith('es/'):!i.u.startsWith('es/'))&&words.every(w=>clean(i.t+' '+i.d+' '+i.u).includes(w))).sort((a,b)=>rank(b)-rank(a));
  function rank(i){return (spanish===i.u.startsWith('es/')?10:0)+words.filter(w=>clean(i.t).includes(w)).length*2+(i.u.split('/').length> (i.u.startsWith('es/')?3:2)?1:0)}
   list.innerHTML=hits.length?hits.map(i=>`<div class="card"><span class="tag">${i.c}</span><h3><a href="${document.documentElement.lang==='es'?'../../':'../'}${i.u}">${i.t}</a></h3><p>${i.d}</p></div>`).join(''):'<p>'+(document.documentElement.lang==='es'?'Sin resultados. Prueba con otra palabra.':'No results. Try another word.')+'</p>'}
  sInput.addEventListener('input',render);render();}
+
+// Cookie consent (analytics only; no ads on this site)
+(function(){var KEY='eduscholarix-consent';var es=document.documentElement.lang==='es';
+ function set(v){try{localStorage.setItem(KEY,v)}catch(e){}if(window.gtag)gtag('consent','update',{analytics_storage:v==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});}
+ document.querySelectorAll('[data-consent-reset]').forEach(function(b){b.addEventListener('click',function(){try{localStorage.removeItem(KEY)}catch(e){}location.reload();});});
+ var choice=null;try{choice=localStorage.getItem(KEY)}catch(e){}
+ if(choice)return;
+ var bar=document.createElement('div');bar.className='consentbar';bar.setAttribute('role','dialog');bar.setAttribute('aria-label',es?'Consentimiento de cookies':'Cookie consent');
+ bar.innerHTML='<p>'+(es?'Usamos Google Analytics para saber qué páginas ayudan a los estudiantes. Solo se activa si aceptas. <a href="/es/privacidad/">Privacidad</a>':'We use Google Analytics to learn which pages help students. It only runs if you accept. <a href="/privacy/">Privacy</a>')+'</p><div class="consentbtns"><button type="button" class="btn" data-c="accepted">'+(es?'Aceptar':'Accept')+'</button><button type="button" class="btn ghost" data-c="declined">'+(es?'Rechazar':'Decline')+'</button></div>';
+ document.body.appendChild(bar);
+ bar.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.c);bar.remove();});});
+})();
