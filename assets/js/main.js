@@ -64,3 +64,5 @@ if(sInput){const list=document.querySelector('[data-search-list]');const q=new U
  document.querySelectorAll('[data-cookie-toggle]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var v=choice()==='declined'?'accepted':'declined';try{localStorage.setItem(KEY,v)}catch(err){}if(window.gtag)gtag('consent','update',{analytics_storage:v==='accepted'?'granted':'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});label();});});
  label();
 })();
+
+document.querySelectorAll('[data-filter-group]').forEach(bar=>{const btns=bar.querySelectorAll('button');btns.forEach(btn=>btn.addEventListener('click',()=>{btns.forEach(x=>x.classList.remove('on'));btn.classList.add('on');const f=btn.dataset.value;document.querySelectorAll('[data-country]').forEach(c=>{c.style.display=(f==='all'||c.dataset.country===f)?'':'none'})}))});
